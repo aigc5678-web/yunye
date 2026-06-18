@@ -19,6 +19,25 @@ document.addEventListener('DOMContentLoaded', () => {
         observer.observe(card);
     });
 
+    // 邮件订阅表单
+    const form = document.querySelector('.newsletter-form');
+    if (form) {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const input = form.querySelector('input');
+            const email = input.value.trim();
+            if (email) {
+                const btn = form.querySelector('button');
+                const originalText = btn.textContent;
+                btn.textContent = '已订阅！';
+                input.value = '';
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                }, 2000);
+            }
+        });
+    }
+
     // 导航栏滚动效果
     const navbar = document.querySelector('.navbar');
     let lastScroll = 0;
@@ -33,4 +52,3 @@ document.addEventListener('DOMContentLoaded', () => {
         lastScroll = currentScroll;
     });
 });
-*** End of File
